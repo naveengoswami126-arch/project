@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-PRADHAN SEVA | Digital Panchayat, Natural Disaster Relief & Citizen Grievance Portal</title>
+  <meta name="description" content="Official Citizen-Centric E-Governance & Disaster Emergency Portal. Report natural disaster damage with live GPS photos, discover welfare schemes, and resolve village grievances through Gram Pradhan.">
+  
+  <!-- Favicon and Styling -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- National Tricolor Stripe -->
+  <div class="national-stripe"></div>
+
+  <!-- Top Accessibility & Utility Bar -->
+  <header class="top-utility-bar">
+    <div class="utility-container">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <div class="disaster-emergency-badge">
+          <span>🚨 DISASTER SOS: 1070 / 1077</span>
+        </div>
+        <div class="helpline-badge">
+          <span>📞</span>
+          <span data-i18n="helplineText">Emergency Helpline: 1070 / 1077 | Rural Toll-Free: 1800-180-1947</span>
+        </div>
+      </div>
+
+      <div class="accessibility-controls">
+        <!-- Font Resizer -->
+        <div class="font-resizer">
+          <span style="font-size: 0.75rem; color: #94a3b8; margin-right: 2px;">Font:</span>
+          <button class="util-btn font-btn" data-font="dec" title="Decrease Font Size">A-</button>
+          <button class="util-btn font-btn" data-font="norm" title="Normal Font Size">A</button>
+          <button class="util-btn font-btn" data-font="inc" title="Increase Font Size">A+</button>
+        </div>
+
+        <!-- Theme & Contrast -->
+        <div class="theme-toggles">
+          <button class="util-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙 Dark</button>
+          <button class="util-btn" id="contrast-toggle-btn" title="High Contrast Mode">👁️ Contrast</button>
+        </div>
+
+        <!-- Language Switcher -->
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="en">English</button>
+          <button class="lang-btn" data-lang="hi">हिंदी</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Navigation Header -->
+  <nav class="main-header">
+    <div class="header-container">
+      <a href="#home" class="brand-group">
+        <div class="emblem-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l7-4 7 4v14"/>
+            <path d="M9 10a3 3 0 0 1 6 0v11H9V10z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>
+            <span data-i18n="portalName">E-PRADHAN SEVA</span>
+            <span class="brand-badge" data-i18n="portalBadge">Digital Panchayat & Disaster Relief</span>
+          </h1>
+          <p data-i18n="portalTagline">Natural Disaster Emergency Reporting, Government Scheme Discovery & Gram Sabha Redressal</p>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <ul class="nav-menu" id="main-nav-menu">
+        <li><a href="#disaster-section" class="nav-link nav-disaster-link" data-i18n="navDisaster">🚨 Disaster SOS & GPS</a></li>
+        <li><a href="#schemes-section" class="nav-link" data-i18n="navSchemes">Welfare Schemes</a></li>
+        <li><a href="#wizard-section" class="nav-link" data-i18n="navEligibility">Eligibility Checker</a></li>
+        <li><a href="#development-section" class="nav-link" data-i18n="navDevelopment">🏗️ Development & Budget</a></li>
+        <li><a href="#gramsabha-section" class="nav-link" data-i18n="navGramSabha">🏛️ Gram Sabha</a></li>
+        <li><a href="#grievance-section" class="nav-link" data-i18n="navGrievance">Lodge Grievance</a></li>
+        <li><a href="#tracking-section" class="nav-link" data-i18n="navTracking">Track Status</a></li>
+        <li><a href="#doc-section" class="nav-link" data-i18n="navDocuments">Documents & Desk</a></li>
+        <li><a href="#profile-section" class="nav-link" data-i18n="navPanchayatProfile">🏠 Panchayat Profile</a></li>
+      </ul>
+
+      <!-- Action Buttons & Session Group -->
+      <div class="header-actions-group">
+        <!-- Notification Bell -->
+        <div style="position: relative;">
+          <button class="notif-bell-btn" id="notif-bell-btn" title="View Notifications">
+            🔔
+            <span class="notif-badge-count" id="notif-badge-count">2</span>
+          </button>
+
+          <!-- Notification Dropdown Flyout -->
+          <div class="notif-dropdown" id="notif-dropdown">
+            <div class="notif-header">
+              <span data-i18n="notifHeader">Notifications & Alerts</span>
+              <button style="background:none; border:none; color:var(--primary-600); font-size:0.75rem; font-weight:700; cursor:pointer;" id="btn-mark-all-read">Mark all as read</button>
+            </div>
+            <div class="notif-list" id="notif-list-container">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Citizen Auth & Session Container -->
+        <div id="user-session-container">
+          <button class="citizen-auth-btn" id="citizen-auth-btn" onclick="openCitizenAuthModal()">
+            <span>👤</span>
+            <span data-i18n="btnCitizenLogin">Citizen Login / Register</span>
+          </button>
+        </div>
+
+        <!-- Gram Pradhan Admin Toggle Button -->
+        <button class="admin-switch-btn" id="admin-toggle-btn" onclick="state.isAdminLoggedIn ? exitAdminPortal() : openAdminLoginModal()">
+          <span>🔐</span>
+          <span data-i18n="btnAdminLogin">Gram Pradhan Login</span>
+        </button>
+
+        <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Toggle Menu">
+          ☰
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Live Emergency Notice Ticker -->
+  <div class="notice-ticker-bar">
+    <div class="ticker-container">
+      <span class="ticker-badge">🚨 EMERGENCY ALERT</span>
+      <div class="ticker-content" id="notice-ticker-text">
+        Panchayat Disaster Relief Shelter Active: In case of waterlogging or wall collapse, upload photo with GPS on E-Pradhan Seva for immediate food kits & SDRF survey.
+      </div>
+    </div>
+  </div>
+
+  <!-- CITIZEN PORTAL VIEW CONTAINER -->
+  <div id="citizen-portal-view">
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-pill-group">
+            <div class="hero-pill disaster-pill">
+              <span>🚨</span>
+              <span data-i18n="heroDisasterPill">24x7 Natural Disaster Damage Reporting Active</span>
+            </div>
+            <div class="hero-pill">
+              <span>🇮🇳</span>
+              <span data-i18n="heroPill">Govt-to-Citizen (G2C) Unified E-Panchayat & Disaster Response</span>
+            </div>
+          </div>
+
+          <h2 class="hero-title">
+            <span data-i18n="heroTitle1">Empowering Rural Citizens with</span>
+            <span class="highlight" data-i18n="heroTitleHighlight">Direct Welfare Benefits</span>
+            <span data-i18n="heroTitle2">and</span>
+            <span class="highlight-red" data-i18n="heroTitleHighlight2">Instant Natural Disaster Relief</span>
+          </h2>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Report flood, hailstorm, or landslide damage with live GPS photos for immediate relief assistance, track development works & budget transparency, discover central & state welfare schemes, and resolve village grievances.
+          </p>
+
+          <!-- Quick Action Cards Grid -->
+          <div class="quick-action-cards">
+            <a href="#disaster-section" class="action-card card-red">
+              <div class="action-icon">🚨</div>
+              <div class="action-info">
+                <h4 data-i18n="cardDisasterTitle">Disaster SOS & GPS Photo</h4>
+                <p data-i18n="cardDisasterDesc">Upload geo-tagged photos of flood, landslide or crop loss for immediate relief & SDRF grant.</p>
+              </div>
+            </a>
+
+            <a href="#development-section" class="action-card card-orange">
+              <div class="action-icon">🏗️</div>
+              <div class="action-info">
+                <h4 data-i18n="cardDevWorksTitle">Development & Budget</h4>
+                <p data-i18n="cardDevWorksDesc">Explore ongoing CC roads, solar lights & Jal Jeevan drinking water projects with live budget data.</p>
+              </div>
+            </a>
+
+            <a href="#gramsabha-section" class="action-card card-purple">
+              <div class="action-icon">🏛️</div>
+              <div class="action-info">
+                <h4 data-i18n="cardGramSabhaTitle">Gram Sabha Meetings</h4>
+                <p data-i18n="cardGramSabhaDesc">View upcoming open meetings, agenda topics, and download verified resolutions.</p>
+              </div>
+            </a>
+
+            <a href="#wizard-section" class="action-card card-green">
+              <div class="action-icon">🎯</div>
+              <div class="action-info">
+                <h4 data-i18n="cardCheckEligTitle">Check Scheme Eligibility</h4>
+                <p data-i18n="cardCheckEligDesc">Find welfare schemes matched to your age, income & occupation in 1 minute.</p>
+              </div>
+            </a>
+
+            <a href="#grievance-section" class="action-card card-blue">
+              <div class="action-icon">📝</div>
+              <div class="action-info">
+                <h4 data-i18n="cardLodgeGrievTitle">File a Complaint</h4>
+                <p data-i18n="cardLodgeGrievDesc">Report delayed benefits, pension stops or village infra issues with Ticket ID.</p>
+              </div>
+            </a>
+
+            <a href="#tracking-section" class="action-card card-emerald">
+              <div class="action-icon">🔍</div>
+              <div class="action-info">
+                <h4 data-i18n="cardTrackStatusTitle">Track Status / Ticket</h4>
+                <p data-i18n="cardTrackStatusDesc">View live progress of disaster relief, grievance, or certificate applications.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Statistics Banner -->
+    <section class="stats-banner">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number text-saffron" id="stat-population">4,850</div>
+          <div class="stat-label" data-i18n="statPopulation">Village Population Served</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number text-red" id="stat-disaster">18 Cases (₹8.4L)</div>
+          <div class="stat-label" data-i18n="statDisaster">Disaster Relief Sanctioned</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number text-purple" id="stat-budget">₹16.50 Lakh</div>
+          <div class="stat-label" data-i18n="statBudget">Development Budget (15th FC)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number text-cyan" id="stat-schemes">42</div>
+          <div class="stat-label" data-i18n="statSchemes">Active Welfare Schemes</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number text-emerald" id="stat-resolved">124</div>
+          <div class="stat-label" data-i18n="statResolved">Grievances Resolved</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="stat-rate">94.2%</div>
+          <div class="stat-label" data-i18n="statRate">Resolution & Relief Rate</div>
+        </div>
+      </div>
+    </section>
+
+    <main class="main-wrapper">
+
+      <!-- SECTION 1: NATURAL DISASTER SOS & REAL GPS DAMAGE PHOTO REPORTING -->
+      <section id="disaster-section" class="disaster-section-box">
+        <div class="section-header">
+          <div>
+            <div style="display: inline-flex; align-items: center; gap: 6px; background: #fee2e2; color: #991b1b; padding: 3px 10px; border-radius: var(--radius-full); font-size: 0.76rem; font-weight: 800; margin-bottom: 6px;">
+              ⚡ STATE DISASTER RESPONSE FUND (SDRF) & PANCHAYAT AID
+            </div>
+            <h2 class="section-title title-disaster">
+              <span>🚨</span>
+              <span data-i18n="disasterSectionTitle">Natural Disaster SOS & Live GPS Damage Photo Reporting</span>
+            </h2>
+            <p class="section-subtitle" data-i18n="disasterSectionSubtitle">
+              If you have suffered loss due to flood, heavy rains, landslide, hailstorm or fire, file an emergency application with geo-tagged damage photos. The Gram Pradhan & Lekhpal will conduct on-spot panchnama for immediate food kits and SDRF compensation.
+            </p>
+          </div>
+        </div>
+
+        <div class="disaster-layout-grid">
+          <!-- Left: Emergency Application Form -->
+          <div>
+            <form id="disaster-sos-form">
+              <div id="disaster-autofill-banner"></div>
+
+              <!-- Real GPS Geolocation Capture Box -->
+              <div class="gps-capture-box">
+                <div class="gps-info-text">
+                  <span>📍</span>
+                  <span id="gps-status-label">Live GPS: Lat 28.9124°N, Long 79.9531°E (Acc: ±3.2m)</span>
+                </div>
+                <button type="button" class="gps-btn" id="btn-capture-gps">
+                  <span>🛰️</span>
+                  <span data-i18n="btnCaptureGps">Capture Live GPS Location</span>
+                </button>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" data-i18n="labelFullName">Full Name of Affected Citizen <span class="required">*</span></label>
+                  <input type="text" class="form-control" id="dis-name" required placeholder="e.g. Bhairav Dutt Sharma">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="labelMobile">Mobile Number <span class="required">*</span></label>
+                  <input type="tel" class="form-control" id="dis-mobile" pattern="[0-9]{10}" required placeholder="9876543210">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="labelAadhaar4">Aadhaar (Last 4 Digits) <span class="required">*</span></label>
+                  <input type="text" class="form-control" id="dis-aadhaar" maxlength="4" pattern="[0-9]{4}" required placeholder="5671">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Village & Ward / Landmark <span class="required">*</span></label>
+                  <input type="text" class="form-control" id="dis-village" value="Kalyanpur Gram Panchayat (Ward 5, Riverbank Tola)" required>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" data-i18n="labelDisasterType">Select Disaster / Calamity Type <span class="required">*</span></label>
+                  <select class="form-control" id="disaster-type-select" required>
+                    <!-- Injected via JS -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="labelDamageEstimate">Estimated Loss Incurred <span class="required">*</span></label>
+                  <input type="text" class="form-control" id="dis-damage-est" required placeholder="e.g. ₹1,50,000 (Wall fallen, 3 acres crop drowned)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="labelReliefNeed">Immediate Relief Assistance Needed</label>
+                  <select class="form-control" id="dis-relief-needed">
+                    <option value="Emergency Food Kits & Tarpaulin">Emergency Food Kits & Tarpaulin (तत्काल भोजन व तिरपाल)</option>
+                    <option value="SDRF House Reconstruction Compensation">SDRF House Reconstruction Compensation (मकान क्षति मुआवजा)</option>
+                    <option value="PM Fasal Bima Crop Loss Survey">PM Fasal Bima Crop Loss Survey (फसल क्षति सर्वेक्षण)</option>
+                    <option value="Cattle / Livestock Ex-Gratia Grant">Cattle / Livestock Ex-Gratia Grant (पशुहानि सहायता)</option>
+                    <option value="Temporary Shelter & Medical Help">Temporary Shelter & Medical Help (आपातकालीन आश्रय व चिकित्सा)</option>
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label">Detailed Description of Natural Calamity & Problem <span class="required">*</span></label>
+                  <textarea class="form-control" id="dis-description" required placeholder="Describe what happened, depth of water, broken structures, drowned crops, or immediate danger to family/cattle..."></textarea>
+                </div>
+              </div>
+
+              <!-- Photo Upload Component with Live Watermark & Preview -->
+              <div style="margin-bottom: 1.5rem;">
+                <label class="form-label" style="display: flex; justify-content: space-between; align-items: center;">
+                  <span>📸 <strong data-i18n="labelDamagePhoto">Upload Disaster / Damage Photo (Required)</strong> <span class="required">*</span></span>
+                  <span style="font-size: 0.74rem; color: #dc2626; font-weight: 700;">📍 Auto Geo-Tag & Timestamp Watermarked</span>
+                </label>
+
+                <div class="photo-upload-area" id="disaster-photo-upload-box">
+                  <input type="file" id="disaster-photo-file" accept="image/*" style="display: none;">
+                  <div style="font-size: 2rem; margin-bottom: 4px;">📷</div>
+                  <div style="font-size: 0.9rem; font-weight: 700; color: #991b1b;">
+                    Click to Upload Disaster Damage Photo from Phone / Camera
+                  </div>
+                  <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">
+                    Supports JPG, PNG, WebP (Automatic GPS stamp embedded on canvas)
+                  </p>
+                </div>
+
+                <!-- Quick Sample Photo Selection for Rapid Testing -->
+                <div style="margin-top: 8px;">
+                  <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;">⚡ Quick Demo Damage Photos:</span>
+                  <div class="sample-photo-btns">
+                    <button type="button" class="sample-photo-btn" data-img="https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=800&q=80">🌊 Flooded House / Room</button>
+                    <button type="button" class="sample-photo-btn" data-img="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80">🌾 Destroyed Crop Field</button>
+                    <button type="button" class="sample-photo-btn" data-img="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=800&q=80">🏚️ Collapsed Wall / Roof</button>
+                  </div>
+                </div>
+
+                <!-- Photo Preview Card with Simulated Geo-tag -->
+                <div class="uploaded-preview-box" id="disaster-photo-preview-container">
+                  <img src="https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=800&q=80" id="disaster-photo-preview-img" class="preview-img" alt="Disaster Preview">
+                  <div class="geotag-overlay" id="disaster-geotag-overlay">
+                    <span>📍 Lat: 28.9124°N, Long: 79.9531°E (Kalyanpur GP)</span>
+                    <span>🕒 Verified Live Stamp</span>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-emergency btn-block btn-lg" id="btn-submit-disaster">
+                <span data-i18n="btnSubmitDisaster">🚨 Submit Emergency Disaster SOS & Get Ticket ID</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Disaster Emergency Response SOP & Helplines -->
+          <div>
+            <div style="background: var(--bg-card); border: 1.5px solid #fca5a5; border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); margin-bottom: 1.5rem;">
+              <h4 style="font-size: 1.05rem; font-weight: 800; color: #991b1b; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                <span>🛡️</span> Gram Panchayat Disaster Relief SOP
+              </h4>
+              <ul style="padding-left: 1.25rem; font-size: 0.84rem; color: var(--text-main); line-height: 1.6;">
+                <li style="margin-bottom: 8px;"><strong>1. Immediate SOS Alert:</strong> Uploading photo triggers instant notification to Gram Pradhan rapid rescue team.</li>
+                <li style="margin-bottom: 8px;"><strong>2. On-Spot Verification (Within 2-4 Hours):</strong> Gram Pradhan & Secretary verify site and dispatch food kits, clean water, and tarpaulins.</li>
+                <li style="margin-bottom: 8px;"><strong>3. Joint Panchnama:</strong> Lekhpal/Patwari and Pradhan prepare SDRF damage assessment report.</li>
+                <li><strong>4. Direct Bank Transfer (DBT):</strong> Financial ex-gratia compensation (up to ₹1.20 Lakh for houses, ₹8,500 - ₹22,500/ha for crops) credited to beneficiary account.</li>
+              </ul>
+            </div>
+
+            <!-- Emergency Contacts Widget -->
+            <div style="background: #fee2e2; border: 1px solid #fca5a5; border-radius: var(--radius-lg); padding: 1.25rem; color: #7f1d1d;">
+              <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 8px;">
+                🚨 24x7 Disaster Control Room Helplines
+              </h4>
+              <div style="font-size: 0.82rem; line-height: 1.6;">
+                <div>📞 <strong>State Disaster Response (SDRF):</strong> 1070</div>
+                <div>📞 <strong>District Disaster Control Room:</strong> 1077</div>
+                <div>📞 <strong>Gram Pradhan Disaster Help Desk:</strong> 98765-00001</div>
+                <div>📞 <strong>Panchayat Secretary (Sachiv):</strong> 98765-00002</div>
+                <div>🚑 <strong>Ambulance Emergency:</strong> 108</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: VILLAGE DEVELOPMENT WORKS & BUDGET TRANSPARENCY (NEW MODULE) -->
+      <section id="development-section" style="margin-bottom: 3.5rem;">
+        <div class="section-header">
+          <div>
+            <div style="display: inline-flex; align-items: center; gap: 6px; background: #e0f2fe; color: #0369a1; padding: 3px 10px; border-radius: var(--radius-full); font-size: 0.76rem; font-weight: 800; margin-bottom: 6px;">
+              💰 15TH FINANCE COMMISSION & GRAM NIDHI TRANSPARENCY
+            </div>
+            <h2 class="section-title">
+              <span>🏗️</span>
+              <span data-i18n="devWorksTitle">Panchayat Development Works & Budget Transparency</span>
+            </h2>
+            <p class="section-subtitle" data-i18n="devWorksSubtitle">
+              Track ongoing and completed public works in Kalyanpur Gram Panchayat. Real-time fund utilization, contractor records, and before/after photo evidence.
+            </p>
+          </div>
+        </div>
+
+        <!-- Budget Aggregate Summary Cards -->
+        <div class="admin-kpis" style="margin-bottom: 1.5rem;">
+          <div class="kpi-card kpi-blue">
+            <div class="kpi-icon">💰</div>
+            <div>
+              <div class="kpi-val" id="budget-total-approved">₹16,50,000</div>
+              <div class="kpi-sub" data-i18n="budgetTotalSanctioned">Total Sanctioned Budget</div>
+            </div>
+          </div>
+          <div class="kpi-card kpi-green">
+            <div class="kpi-icon">📊</div>
+            <div>
+              <div class="kpi-val" id="budget-total-spent">₹11,45,000</div>
+              <div class="kpi-sub" data-i18n="budgetTotalSpent">Audited Expenditure (69.4%)</div>
+            </div>
+          </div>
+          <div class="kpi-card kpi-amber">
+            <div class="kpi-icon">🏦</div>
+            <div>
+              <div class="kpi-val" id="budget-total-remaining">₹5,05,000</div>
+              <div class="kpi-sub" data-i18n="budgetRemaining">Remaining Balance in Gram Nidhi</div>
+            </div>
+          </div>
+          <div class="kpi-card kpi-purple">
+            <div class="kpi-icon">🚧</div>
+            <div>
+              <div class="kpi-val" id="budget-total-works">4 Projects</div>
+              <div class="kpi-sub" data-i18n="budgetActiveProjects">Active Development Works</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Chips for Development Works -->
+        <div class="category-chips" style="margin-bottom: 1.25rem;">
+          <button class="chip-btn active" data-devcat="all">🌐 <span data-i18n="catAll">All Projects</span></button>
+          <button class="chip-btn" data-devcat="ongoing">⏳ <span data-i18n="statusOngoing">Ongoing Works</span></button>
+          <button class="chip-btn" data-devcat="completed">✅ <span data-i18n="statusCompleted">Completed Works</span></button>
+          <button class="chip-btn" data-devcat="road">🛣️ <span>Road & Drainage</span></button>
+          <button class="chip-btn" data-devcat="water">💧 <span>Jal Jeevan Water</span></button>
+          <button class="chip-btn" data-devcat="solar_light">💡 <span>Solar Lights</span></button>
+        </div>
+
+        <!-- Dynamic Development Works Grid -->
+        <div class="dev-works-grid" id="dev-works-grid">
+          <!-- Injected via JS -->
+        </div>
+      </section>
+
+      <!-- SECTION 3: GRAM SABHA OPEN MEETINGS & RESOLUTIONS (NEW MODULE) -->
+      <section id="gramsabha-section" style="margin-bottom: 3.5rem;">
+        <div class="section-header">
+          <div>
+            <div style="display: inline-flex; align-items: center; gap: 6px; background: #f3e8ff; color: #6b21a8; padding: 3px 10px; border-radius: var(--radius-full); font-size: 0.76rem; font-weight: 800; margin-bottom: 6px;">
+              🏛️ DEMOCRATIC VILLAGE GOVERNANCE & PROCEEDINGS
+            </div>
+            <h2 class="section-title">
+              <span>🏛️</span>
+              <span data-i18n="gramSabhaTitle">Gram Sabha Meetings, Agendas & Resolutions</span>
+            </h2>
+            <p class="section-subtitle" data-i18n="gramSabhaSubtitle">
+              Participate in upcoming Gram Sabha open meetings, review community agenda points, and download officially verified meeting minutes (कार्यवाही रजिस्टर).
+            </p>
+          </div>
+        </div>
+
+        <!-- Dynamic Gram Sabha Meetings Grid -->
+        <div class="gramsabha-grid" id="gramsabha-meetings-grid">
+          <!-- Injected via JS -->
+        </div>
+      </section>
+
+      <!-- SECTION 4: SCHEMES CATALOG & DISCOVERY -->
+      <section id="schemes-section" style="margin-bottom: 3.5rem;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">
+              <span>📜</span>
+              <span data-i18n="schemesTitle">Central & State Welfare Schemes Directory</span>
+            </h2>
+            <p class="section-subtitle" data-i18n="schemesSubtitle">
+              Browse official government welfare schemes, check eligibility criteria, and apply directly.
+            </p>
+          </div>
+        </div>
+
+        <!-- Search & Category Filters -->
+        <div class="search-filter-box">
+          <div class="search-input-group">
+            <span class="search-icon-inside">🔍</span>
+            <input type="text" class="search-input" id="scheme-search-input" placeholder="Search by scheme name, keyword, or ministry..." data-i18n-placeholder="searchPlaceholder">
+          </div>
+
+          <div class="category-chips">
+            <button class="chip-btn active" data-cat="all">🌐 <span data-i18n="catAll">All Categories</span></button>
+            <button class="chip-btn chip-disaster" data-cat="disaster">🚨 <span data-i18n="catDisaster">Disaster Relief & Ex-Gratia</span></button>
+            <button class="chip-btn" data-cat="agriculture">🌾 <span data-i18n="catAgri">Agriculture & Farmers</span></button>
+            <button class="chip-btn" data-cat="social-security">👴 <span data-i18n="catSocial">Social Security & Pension</span></button>
+            <button class="chip-btn" data-cat="women">👩 <span data-i18n="catWomen">Women & Child Care</span></button>
+            <button class="chip-btn" data-cat="health">🏥 <span data-i18n="catHealth">Health & Ayushman</span></button>
+            <button class="chip-btn" data-cat="housing">🏡 <span data-i18n="catHousing">Housing & Rural Infra</span></button>
+          </div>
+        </div>
+
+        <!-- Dynamic Schemes Grid -->
+        <div class="schemes-grid" id="schemes-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- SECTION 5: SMART SCHEME ELIGIBILITY CALCULATOR WIZARD -->
+      <section id="wizard-section" style="margin-bottom: 3.5rem;">
+        <div class="section-header" style="text-align: center; justify-content: center;">
+          <div style="max-width: 700px; text-align: center;">
+            <h2 class="section-title" style="justify-content: center;">
+              <span>🧮</span>
+              <span data-i18n="wizardTitle">Smart Scheme Eligibility Checker</span>
+            </h2>
+            <p class="section-subtitle" data-i18n="wizardSubtitle">
+              Answer 3 quick questions to discover all central & state schemes you are entitled to.
+            </p>
+          </div>
+        </div>
+
+        <div class="wizard-box">
+          <div class="wizard-steps-indicator">
+            <div class="wizard-step-node active" id="node-1">
+              <div class="step-circle">1</div>
+              <span class="step-node-label" data-i18n="step1Label">1. Personal Profile</span>
+            </div>
+            <div class="wizard-step-node" id="node-2">
+              <div class="step-circle">2</div>
+              <span class="step-node-label" data-i18n="step2Label">2. Socio-Economic Details</span>
+            </div>
+            <div class="wizard-step-node" id="node-3">
+              <div class="step-circle">3</div>
+              <span class="step-node-label" data-i18n="step3Label">3. Eligible Schemes</span>
+            </div>
+          </div>
+
+          <form id="eligibility-wizard-form" onsubmit="return false;">
+            <!-- Step 1: Personal Profile -->
+            <div id="wizard-step-1">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" data-i18n="labelAge">Your Age (Years) <span class="required">*</span></label>
+                  <input type="number" class="form-control" id="wiz-age" min="1" max="120" value="35" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="labelGender">Gender <span class="required">*</span></label>
+                  <select class="form-control" id="wiz-gender">
+                    <option value="male" data-i18n="genderMale">Male</option>
+                    <option value="female" data-i18n="genderFemale">Female</option>
+                    <option value="other" data-i18n="genderOther">Other</option>
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" data-i18n="labelOccupation">Primary Occupation <span class="required">*</span></label>
+                  <select class="form-control" id="wiz-occupation">
+                    <option value="farmer" data-i18n="occFarmer">Farmer / Agricultural Worker</option>
+                    <option value="laborer" data-i18n="occLaborer">Daily Wage Laborer / Construction Worker</option>
+                    <option value="student" data-i18n="occStudent">Student</option>
+                    <option value="homemaker" data-i18n="occHomemaker">Homemaker</option>
+                    <option value="retired" data-i18n="occRetired">Senior Citizen / Retired</option>
+                    <option value="unemployed" data-i18n="occUnemployed">Unemployed / Job Seeker</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-block btn-lg" id="btn-wizard-next-1">
+                <span data-i18n="step2Label">Next: Socio-Economic Details</span> ➔
+              </button>
+            </div>
+
+            <!-- Step 2: Socio-Economic Details -->
+            <div id="wizard-step-2" style="display: none;">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" data-i18n="labelIncome">Annual Household Income <span class="required">*</span></label>
+                  <select class="form-control" id="wiz-income">
+                    <option value="90000" data-i18n="incomeBelow1">Below ₹1,00,000 (BPL / Antyodaya)</option>
+                    <option value="180000" selected data-i18n="income1to25">₹1,00,000 - ₹2,50,000</option>
+                    <option value="350000" data-i18n="income25to5">₹2,50,000 - ₹5,00,000</option>
+                    <option value="700000" data-i18n="incomeAbove5">Above ₹5,00,000</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="labelCategory">Social Category <span class="required">*</span></label>
+                  <select class="form-control" id="wiz-category">
+                    <option value="general" data-i18n="catGeneral">General</option>
+                    <option value="obc" selected data-i18n="catOBC">OBC (Other Backward Class)</option>
+                    <option value="sc" data-i18n="catSC">SC (Scheduled Caste)</option>
+                    <option value="st" data-i18n="catST">ST (Scheduled Tribe)</option>
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" data-i18n="labelLandholding">Do you own cultivable agricultural land? <span class="required">*</span></label>
+                  <select class="form-control" id="wiz-land">
+                    <option value="yes" selected data-i18n="landYes">Yes, registered in my name/family</option>
+                    <option value="no" data-i18n="landNo">No agricultural land</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button type="button" class="btn btn-secondary" id="btn-wizard-prev-2" style="flex: 1;">⬅ Back</button>
+                <button type="button" class="btn btn-saffron btn-lg" id="btn-wizard-next-2" style="flex: 2;">
+                  ✨ <span data-i18n="btnFindSchemes">Find My Eligible Schemes</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Eligible Schemes Results -->
+            <div id="wizard-step-3" style="display: none;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--emerald-700);">
+                  🎉 <span data-i18n="step3Label">Your Personalized Scheme Matches:</span>
+                </h3>
+                <span class="status-badge status-resolved" id="wizard-match-count" style="font-size: 0.85rem;">5 Schemes Available</span>
+              </div>
+
+              <div id="wizard-matched-schemes">
+                <!-- Injected via JS -->
+              </div>
+
+              <div style="text-align: center; margin-top: 1.5rem;">
+                <button type="button" class="btn btn-outline" id="btn-wizard-reset">
+                  🔄 <span data-i18n="btnResetWizard">Check for Another Family Member</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- SECTION 6 & 7: GRIEVANCE REDRESSAL & UNIFIED TRACKING -->
+      <section id="grievance-section" style="margin-bottom: 3.5rem;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">
+              <span>🏛️</span>
+              <span data-i18n="grievanceSectionTitle">Online Grievance Redressal (CPGRAMS / E-Gram Swaraj)</span>
+            </h2>
+            <p class="section-subtitle" data-i18n="grievanceSectionSubtitle">
+              Raise a complaint if your sanctioned scheme benefit has not reached you. Every issue is reviewed by the Gram Pradhan in the Gram Sabha.
+            </p>
+          </div>
+        </div>
+
+        <div class="grievance-two-col">
+          <!-- Grievance Lodging Form -->
+          <div class="grievance-form-card">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--primary-900); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+              <span>📝</span> <span data-i18n="cardLodgeGrievTitle">File a New Complaint / Grievance</span>
+            </h3>
+
+            <form id="lodge-grievance-form">
+              <div id="grievance-autofill-banner"></div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" data-i18n="labelFullName">Full Name <span class="required">*</span></label>
+                  <input type="text" class="form-control" id="grv-name" required placeholder="e.g. Ramesh Kumar">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="labelMobile">Mobile Number <span class="required">*</span></label>
+                  <input type="tel" class="form-control" id="grv-mobile" pattern="[0-9]{10}" required placeholder="9876543210">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="labelAadhaar4">Aadhaar (Last 4 Digits) <span class="required">*</span></label>
+                  <input type="text" class="form-control" id="grv-aadhaar" maxlength="4" pattern="[0-9]{4}" required placeholder="4589">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="labelVillage">Gram Panchayat / Village</label>
+                  <input type="text" class="form-control" id="grv-village" value="Kalyanpur Gram Panchayat" required>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" data-i18n="labelCategorySelect">Grievance Category <span class="required">*</span></label>
+                  <select class="form-control" id="grv-category" required>
+                    <!-- Injected via JS -->
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" data-i18n="labelSchemeRef">Applicable Scheme Name (Optional)</label>
+                  <input type="text" class="form-control" id="grv-scheme-ref" placeholder="e.g. PM Kisan Samman Nidhi / Old Age Pension">
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" data-i18n="labelDescription">Detailed Description of Delay / Issue <span class="required">*</span></label>
+                  <textarea class="form-control" id="grv-desc" required placeholder="Describe what benefit was stopped or delayed, bank account details, or infrastructure problem..."></textarea>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-submit-grievance">
+                🚀 <span data-i18n="btnSubmitGrievance">Submit Grievance & Generate Ticket ID</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Unified Status Tracker (Disaster SOS + Grievance Tickets) -->
+          <div class="tracking-card" id="tracking-section">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--primary-900); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px;">
+              <span>🔍</span> <span data-i18n="trackingTitle">Track Disaster Relief / Grievance Status</span>
+            </h3>
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1.25rem;" data-i18n="trackingSubtitle">
+              Enter your Ticket ID (e.g. NDR-2026-UK-99120 or EPR-2026-UK-84920) or 10-digit Mobile Number to view live status.
+            </p>
+
+            <div style="display: flex; gap: 8px;">
+              <input type="text" class="form-control" id="track-ticket-input" placeholder="Enter Ticket ID (e.g. NDR-2026-UK-99120)..." data-i18n-placeholder="trackPlaceholder" style="flex: 1;">
+              <button class="btn btn-saffron" id="btn-track-status" data-i18n="btnTrack">Search Status</button>
+            </div>
+
+            <!-- Demo Fast Track Suggestion Chips -->
+            <div style="margin-top: 10px; font-size: 0.78rem; color: var(--text-muted);">
+              <span>⚡ Fast Demo Search:</span>
+              <button class="btn btn-emergency btn-sm" onclick="document.getElementById('track-ticket-input').value='NDR-2026-UK-99120'; document.getElementById('btn-track-status').click();" style="padding: 2px 6px; font-size: 0.72rem; margin-left: 4px;">🚨 Flood Damage</button>
+              <button class="btn btn-outline btn-sm" onclick="document.getElementById('track-ticket-input').value='NDR-2026-UK-88210'; document.getElementById('btn-track-status').click();" style="padding: 2px 6px; font-size: 0.72rem; margin-left: 4px;">🌾 Hailstorm Crop</button>
+              <button class="btn btn-outline btn-sm" onclick="document.getElementById('track-ticket-input').value='EPR-2026-UK-84920'; document.getElementById('btn-track-status').click();" style="padding: 2px 6px; font-size: 0.72rem; margin-left: 4px;">Pension Grievance</button>
+            </div>
+
+            <!-- Tracking Output Container -->
+            <div id="tracking-result-box">
+              <div style="text-align: center; padding: 2rem; background: var(--slate-50); border-radius: var(--radius-lg); margin-top: 1.25rem;">
+                <div style="font-size: 2.2rem; color: var(--primary-600);">📋</div>
+                <h4 style="font-size: 0.95rem; margin-top: 6px; color: var(--primary-900);">Live Redressal & Disaster Stepper</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">
+                  Enter ticket ID or submit a disaster SOS above to view the complete live timeline with inspection photos and compensation progress.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: DOCUMENT ASSISTANCE & OFFICIAL PUBLIC REPOSITORY -->
+      <section id="doc-section" style="margin-bottom: 3.5rem;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">
+              <span>📑</span>
+              <span data-i18n="docAssistTitle">Gram Pradhan Document & Pension Facilitation Desk</span>
+            </h2>
+            <p class="section-subtitle" data-i18n="docAssistSubtitle">
+              Submit request to Gram Pradhan for initiating certificate and pension documents on your behalf, or download official public circulars & forms.
+            </p>
+          </div>
+        </div>
+
+        <div class="doc-services-grid" id="doc-services-grid">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- Official Public Panchayat Documents Repository -->
+        <div style="margin-top: 2.5rem; background: var(--slate-50); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.5rem;">
+          <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--primary-900); margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+            <span>🗂️</span> <span data-i18n="publicDocsTitle">Public Documents & Official Panchayat Archive</span>
+          </h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Publicly accessible PDF copies of approved Gram Sabha proceedings, disaster claim templates, beneficiary survey lists, and budget audit reports.
+          </p>
+
+          <div class="doc-repo-grid" id="public-docs-grid">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: PANCHAYAT PROFILE & VILLAGE DEMOGRAPHICS (NEW MODULE) -->
+      <section id="profile-section" style="margin-bottom: 3.5rem;">
+        <div class="section-header">
+          <div>
+            <div style="display: inline-flex; align-items: center; gap: 6px; background: #e0e7ff; color: #3730a3; padding: 3px 10px; border-radius: var(--radius-full); font-size: 0.76rem; font-weight: 800; margin-bottom: 6px;">
+              🏠 OFFICIAL GRAM PANCHAYAT PROFILE
+            </div>
+            <h2 class="section-title">
+              <span>🏛️</span>
+              <span data-i18n="panchayatProfileTitle">Kalyanpur Gram Panchayat Information & Contact Desk</span>
+            </h2>
+            <p class="section-subtitle">
+              Panchayat overview, village demographics, elected representatives, office timings, and official public contact directory.
+            </p>
+          </div>
+        </div>
+
+        <div class="panchayat-profile-grid">
+          <!-- Left: Village Overview & Wards -->
+          <div class="panchayat-info-card">
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--primary-900); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+              <span>📍</span> Village Profile & Demographics
+            </h3>
+            <div style="font-size: 0.88rem; line-height: 1.8; color: var(--text-main);">
+              <div>🏛️ <strong>Gram Panchayat:</strong> Kalyanpur (LGD Code: 058291)</div>
+              <div>📍 <strong>Block & District:</strong> Vikas Khand 2, Udham Singh Nagar</div>
+              <div>👥 <strong>Total Population Served:</strong> 4,850 Citizens</div>
+              <div>🏡 <strong>Total Households:</strong> 860 Families</div>
+              <div>🏘️ <strong>Total Wards:</strong> 7 Wards (Purani Basti, Naya Tola, Krishi Vihar, Riverbank Tola, Upper Ridge, Mandi Area, Shiksha Vihar)</div>
+              <div>🕒 <strong>Panchayat Bhavan Timings:</strong> Mon - Sat: 10:00 AM to 05:00 PM</div>
+            </div>
+          </div>
+
+          <!-- Right: Official Representatives Directory -->
+          <div class="panchayat-info-card">
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--primary-900); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+              <span>👥</span> Panchayat Representatives & Officials
+            </h3>
+            <div id="panchayat-reps-list">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 10: NOTICES & PUBLIC ANNOUNCEMENTS -->
+      <section id="notices-section" style="margin-bottom: 2rem;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">
+              <span>📢</span>
+              <span data-i18n="navNoticeboard">Gram Sabha Notices & Village Welfare Camps</span>
+            </h2>
+            <p class="section-subtitle">
+              Stay informed about upcoming Gram Sabha meetings, health camps, and welfare enrollment drives.
+            </p>
+          </div>
+        </div>
+
+        <div class="notices-grid" id="notices-grid">
+          <!-- Injected via JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <!-- END CITIZEN PORTAL VIEW -->
+
+  <!-- GRAM PRADHAN / PANCHAYAT ADMIN DASHBOARD VIEW (Initially Hidden) -->
+  <div id="admin-portal-view" style="display: none;">
+    <main class="main-wrapper">
+      <div class="admin-dashboard-container">
+        
+        <div class="admin-header-strip">
+          <div class="admin-badge-title">
+            <div class="pradhan-seal">🏛️</div>
+            <div>
+              <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--primary-900);" data-i18n="adminTitle">
+                Gram Pradhan & Panchayat Executive Dashboard
+              </h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="adminSubtitle">
+                Disaster Emergency War Room, Gram Sabha Grievance Redressal, Development Works & Data Sanction Desk.
+              </p>
+            </div>
+          </div>
+          <div>
+            <span class="status-badge status-critical" style="padding: 6px 12px; font-size: 0.8rem; margin-right: 6px;">
+              🚨 Disaster War Room Active
+            </span>
+            <span class="status-badge status-resolved" id="admin-role-badge" style="padding: 6px 12px; font-size: 0.8rem;">
+              🟢 Active Session: Gram Pradhan Desk (Kalyanpur GP)
+            </span>
+          </div>
+        </div>
+
+        <!-- Admin KPI Metrics Cards -->
+        <div class="admin-kpis">
+          <div class="kpi-card kpi-red">
+            <div class="kpi-icon">🚨</div>
+            <div>
+              <div class="kpi-val" id="kpi-disaster-count">2</div>
+              <div class="kpi-sub" data-i18n="kpiDisasterSOS">Disaster SOS Cases</div>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-amber">
+            <div class="kpi-icon">⏳</div>
+            <div>
+              <div class="kpi-val" id="kpi-pending-count">2</div>
+              <div class="kpi-sub" data-i18n="kpiPending">Pending Grievances</div>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-purple">
+            <div class="kpi-icon">🏛️</div>
+            <div>
+              <div class="kpi-val" id="kpi-sabha-count">2</div>
+              <div class="kpi-sub" data-i18n="kpiGramSabha">Gram Sabha Agenda</div>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-blue">
+            <div class="kpi-icon">🏗️</div>
+            <div>
+              <div class="kpi-val" id="kpi-dev-count">4</div>
+              <div class="kpi-sub">Development Works</div>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-green">
+            <div class="kpi-icon">✅</div>
+            <div>
+              <div class="kpi-val" id="kpi-resolved-count">1</div>
+              <div class="kpi-sub" data-i18n="kpiResolvedCases">Total Resolved</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Sub-Navigation Tabs -->
+        <div class="admin-subnav-tabs">
+          <button class="admin-subnav-btn active" data-admintab="war-room">🚨 Disaster War Room</button>
+          <button class="admin-subnav-btn" data-admintab="grievances">📋 Grievances Queue</button>
+          <button class="admin-subnav-btn" data-admintab="development">🏗️ Development Manager</button>
+          <button class="admin-subnav-btn" data-admintab="gramsabha">🏛️ Gram Sabha Scheduler</button>
+          <button class="admin-subnav-btn" data-admintab="documents">🗂️ Document Sanction Desk</button>
+          <button class="admin-subnav-btn" data-admintab="broadcast">📢 Broadcast Alert</button>
+          <button class="admin-subnav-btn" data-admintab="reports">📈 Reports & Exports</button>
+          <button class="admin-subnav-btn" data-admintab="backup">🗃️ Database Backup</button>
+        </div>
+
+        <!-- 1. DISASTER EMERGENCY WAR ROOM SECTION -->
+        <div class="admin-tab-pane" id="tab-pane-war-room" style="margin-bottom: 2.5rem; background: #fff5f5; border: 1.5px solid #fca5a5; border-radius: var(--radius-lg); padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;">
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: #991b1b; display: flex; align-items: center; gap: 8px;">
+              <span>🚨</span> <span data-i18n="tabDisasterWarRoom">Natural Disaster Relief & Damage Verification Desk (War Room)</span>
+            </h3>
+            <span style="font-size: 0.78rem; background: #dc2626; color: #fff; font-weight: 800; padding: 3px 10px; border-radius: var(--radius-full);">
+              24x7 Immediate Action Protocol
+            </span>
+          </div>
+
+          <div class="table-responsive" style="background: #fff;">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Damage Photo & GPS</th>
+                  <th>Affected Citizen</th>
+                  <th>Disaster & Damage Loss</th>
+                  <th>Date Filed</th>
+                  <th>Current Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-disaster-tbody">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Grievances Section -->
+        <div class="admin-tab-pane" id="tab-pane-grievances" style="margin-bottom: 2.5rem; display: none;">
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--primary-900); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px;">
+            <span>📋</span> <span data-i18n="tabGrievanceDesk">Village Grievance Queue (Gram Sabha Redressal)</span>
+          </h3>
+
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Citizen Name & Mobile</th>
+                  <th>Category</th>
+                  <th>Date Filed</th>
+                  <th>Current Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-grievance-tbody">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Development Works Manager Section -->
+        <div class="admin-tab-pane" id="tab-pane-development" style="margin-bottom: 2.5rem; display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--primary-900); display: flex; align-items: center; gap: 8px;">
+              <span>🏗️</span> Development Works & Budget Manager
+            </h3>
+            <button class="btn btn-primary btn-sm" id="btn-add-dev-work">➕ Add New Project</button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Work Code</th>
+                  <th>Project Name & Location</th>
+                  <th>Sanctioned Budget</th>
+                  <th>Spent / Remaining</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-dev-tbody">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Gram Sabha Scheduler Section -->
+        <div class="admin-tab-pane" id="tab-pane-gramsabha" style="margin-bottom: 2.5rem; display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--primary-900); display: flex; align-items: center; gap: 8px;">
+              <span>🏛️</span> Gram Sabha Meetings & Resolutions Desk
+            </h3>
+            <button class="btn btn-primary btn-sm" id="btn-schedule-meeting">➕ Schedule Gram Sabha</button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Meeting Code</th>
+                  <th>Subject & Date/Time</th>
+                  <th>Venue</th>
+                  <th>Status</th>
+                  <th>Attendance</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-gramsabha-tbody">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. Document Requests Section -->
+        <div class="admin-tab-pane" id="tab-pane-documents" style="margin-bottom: 2.5rem; display: none;">
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--primary-900); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px;">
+            <span>🗂️</span> <span data-i18n="tabDocDesk">Document & Pension Assistance Applications</span>
+          </h3>
+
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Reference ID</th>
+                  <th>Applicant Name</th>
+                  <th>Document / Pension Service</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Pradhan Seal / Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-doc-tbody">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. Broadcast Notice & Disaster Alert Form -->
+        <div class="admin-tab-pane" id="tab-pane-broadcast" style="background: var(--bg-main); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.5rem; display: none;">
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--primary-900); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+            <span>📢</span> <span data-i18n="tabNoticePublish">Broadcast Notice / Disaster Alert to Citizens</span>
+          </h3>
+
+          <form id="admin-publish-notice-form">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label class="form-label">Subject / Alert Title <span class="required">*</span></label>
+                <input type="text" class="form-control" id="not-title-en" required placeholder="e.g. 🚨 Heavy Rain & Flood Warning: Relief Center Open at Panchayat Bhavan">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Date <span class="required">*</span></label>
+                <input type="date" class="form-control" id="not-date" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Time <span class="required">*</span></label>
+                <input type="text" class="form-control" id="not-time" value="Immediate 24x7" required>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Location / Shelter Venue <span class="required">*</span></label>
+                <input type="text" class="form-control" id="not-venue" value="Panchayat Bhavan Hall & Primary School, Kalyanpur" required>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Alert & Agenda Details <span class="required">*</span></label>
+                <textarea class="form-control" id="not-agenda" required placeholder="Emergency instructions for villagers, helpline numbers, or relief camp schedule..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-emergency btn-lg">
+              📢 Broadcast Alert to Villagers
+            </button>
+          </form>
+        </div>
+
+        <!-- 7. Reports & Data Export Pane -->
+        <div class="admin-tab-pane" id="tab-pane-reports" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.5rem; display: none;">
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--primary-900); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+            <span>📈</span> Administrative Reports & Data Export (CSV / Excel / PDF)
+          </h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+            Generate official village reports for Sub-Divisional Magistrate (SDM), District Disaster Management Authority (DDMA), or Block Development Officer (BDO).
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+            <div style="background: var(--slate-50); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+              <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 6px;">🚨 Natural Disaster Damage Report</h4>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">Export all SDRF damage claims, GPS coordinates, and loss valuations.</p>
+              <button class="btn btn-emergency btn-sm" id="btn-export-disaster-csv">📥 Download CSV Report</button>
+            </div>
+
+            <div style="background: var(--slate-50); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+              <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 6px;">📋 Grievance Redressal Audit</h4>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">Export citizen complaints, Gram Sabha resolutions, and resolution time.</p>
+              <button class="btn btn-primary btn-sm" id="btn-export-grievance-csv">📥 Download CSV Report</button>
+            </div>
+
+            <div style="background: var(--slate-50); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+              <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 6px;">🏗️ Development Works Expenditure</h4>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">Export project budgets, spent amounts, and contractor records.</p>
+              <button class="btn btn-saffron btn-sm" id="btn-export-dev-csv">📥 Download CSV Report</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Database Backup & Restore Pane -->
+        <div class="admin-tab-pane" id="tab-pane-backup" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.5rem; display: none;">
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--primary-900); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+            <span>🗃️</span> Database Backup & Emergency Restore
+          </h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+            Maintain full institutional integrity with 1-click database backup dumps (JSON / MySQL) and restore snapshots.
+          </p>
+
+          <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <button class="btn btn-primary" id="btn-download-db-json">
+              💾 Download Full Database Backup (JSON)
+            </button>
+            <button class="btn btn-outline" id="btn-download-db-sql" onclick="window.open('backend/api/backup.php?action=export_sql', '_blank')">
+              🗄️ Download MySQL .SQL Dump
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <!-- END ADMIN PORTAL VIEW -->
+
+  <!-- Universal Modal Component -->
+  <div class="modal-backdrop" id="main-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title-text">Modal Title</h3>
+        <button class="modal-close-btn" id="modal-close-btn" aria-label="Close Modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body-content">
+        <!-- Injected via JS -->
+      </div>
+      <div class="modal-footer" id="modal-footer-content">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Footer -->
+  <footer class="main-footer">
+    <div class="footer-top">
+      <div class="footer-col">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+          <div style="font-size: 1.8rem;">🏛️</div>
+          <h4 style="font-size: 1.2rem; color: #fff; margin-bottom: 0;">E-PRADHAN SEVA PORTAL</h4>
+        </div>
+        <p data-i18n="footerAbout">
+          E-PRADHAN SEVA is a comprehensive e-Governance and disaster management platform designed to empower rural citizens with immediate emergency relief reporting, scheme discovery, and village-level grievance resolution.
+        </p>
+        <div style="font-size: 0.8rem; color: #94a3b8;">
+          Aligned with National Digital & Disaster Initiatives: <strong>SDRF/NDRF</strong> • <strong>e-Gram Swaraj</strong> • <strong>CPGRAMS</strong> • <strong>Meri Panchayat</strong>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footerDirectLinks">Quick Portals</h4>
+        <ul class="footer-links">
+          <li><a href="#disaster-section">🚨 Report Disaster Damage</a></li>
+          <li><a href="https://ndmindia.mha.gov.in/" target="_blank" rel="noopener">National Disaster Management (NDMA) ↗</a></li>
+          <li><a href="https://pmfby.gov.in/" target="_blank" rel="noopener">PM Fasal Bima Crop Loss ↗</a></li>
+          <li><a href="https://egramswaraj.gov.in/" target="_blank" rel="noopener">e-Gram Swaraj Portal ↗</a></li>
+          <li><a href="https://pgportal.gov.in/" target="_blank" rel="noopener">CPGRAMS Grievance Portal ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footerHelplines">Citizen Support</h4>
+        <ul class="footer-links">
+          <li><a href="#tracking-section">Track Disaster / Ticket Status</a></li>
+          <li><a href="#development-section">Village Development Works</a></li>
+          <li><a href="#gramsabha-section">Gram Sabha Schedule</a></li>
+          <li><a href="#wizard-section">Scheme Eligibility Wizard</a></li>
+          <li><a href="#doc-section">Document Assistance Desk</a></li>
+          <li><a href="#home">Back to Top</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Gram Panchayat Emergency Desk</h4>
+        <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 8px;">
+          📍 Panchayat Bhavan & Disaster Control Center, Kalyanpur<br>
+          Block Vikas Khand 2, District Udham Singh Nagar
+        </p>
+        <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 8px;">
+          🚨 Disaster Helpline: 1070 / 1077<br>
+          📞 Rural Toll-Free: 1800-180-1947<br>
+          ✉️ Email: disaster-epradhan@gov.in
+        </p>
+        <p style="font-size: 0.8rem; color: #94a3b8;">
+          Emergency Desk: 24x7 Active | Office: Mon - Sat
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p data-i18n="footerRights">© 2026 E-PRADHAN SEVA • National Digital Panchayat & Disaster Response Initiative • All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Language Switcher -->
+  <div class="floating-lang-pill" id="floating-lang-pill" title="Toggle English / हिंदी">
+    <button class="floating-lang-btn active" data-lang="en">🇬🇧 English</button>
+    <button class="floating-lang-btn" data-lang="hi">🇮🇳 हिंदी</button>
+  </div>
+
+  <!-- GLOBAL APPLICATION MODAL -->
+  <div class="modal-backdrop" id="main-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title-text">Modal Title</h3>
+        <button class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body-content">
+        <!-- Dynamic Content Injected via JS -->
+      </div>
+      <div class="modal-footer" id="modal-footer-content">
+        <!-- Dynamic Footer Buttons -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="api-client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
